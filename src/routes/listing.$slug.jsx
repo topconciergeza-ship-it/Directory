@@ -6,6 +6,7 @@ import { businessesQuery } from "@/lib/businessesQuery";
 import { telHref, mapsUrl } from "@/lib/directory";
 import Thumb from "@/components/Thumb";
 import ShareButton from "@/components/ShareButton";
+import GoogleReviews from "@/components/GoogleReviews";
 
 export const Route = createFileRoute("/listing/$slug")({
   head: ({ params, loaderData }) => {
@@ -97,7 +98,12 @@ function ListingPage() {
               <MapPin className="h-3 w-3" /> {business.area}
             </span>
           ) : null}
-          {business.rating ? (
+          {business.google_rating ? (
+            <span className="inline-flex items-center gap-1">
+              <Star className="h-3 w-3 fill-amber-500 text-amber-500" /> {business.google_rating.toFixed(1)} ·{" "}
+              {business.google_review_count} Google reviews
+            </span>
+          ) : business.rating ? (
             <span className="inline-flex items-center gap-1">
               <Star className="h-3 w-3 fill-amber-500 text-amber-500" /> {business.rating} ·{" "}
               {business.recommendations} recommendations
@@ -138,6 +144,8 @@ function ListingPage() {
             {business.description || "Contact the business directly for more information."}
           </p>
         </div>
+
+        <GoogleReviews business={business} />
 
         <div className="mt-7 space-y-2 rounded-2xl border border-border/70 bg-card p-4 text-[13px]">
           {business.phone ? (

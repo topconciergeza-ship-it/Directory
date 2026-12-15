@@ -106,11 +106,16 @@ function HomePage() {
         ) : (
           <>
             <section className="mt-2">
-              <h2 className="mb-3 px-5 text-[12px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-                Browse by category
-              </h2>
-              <div className="flex flex-wrap gap-2 px-5">
-                {categories.map((c) => (
+              <div className="mb-3 flex items-center justify-between px-5">
+                <h2 className="text-[12px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                  Browse by category
+                </h2>
+                <Link to="/categories" className="flex items-center gap-1 text-[12px] text-primary">
+                  All {categories.length} <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+              <div className="no-scrollbar flex gap-2 overflow-x-auto px-5 pb-1">
+                {categories.slice(0, 12).map((c) => (
                   <Link
                     key={c.name}
                     to="/category/$category"

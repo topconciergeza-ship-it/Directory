@@ -16,7 +16,12 @@ export default function ListingRow({ business }) {
           {business.category}
           {business.area ? ` · ${business.area}` : ""}
         </p>
-        {business.rating ? (
+        {business.google_rating ? (
+          <p className="mt-1 flex items-center gap-1 text-[12px] text-muted-foreground">
+            <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+            {business.google_rating.toFixed(1)} · {business.google_review_count} Google reviews
+          </p>
+        ) : business.rating ? (
           <p className="mt-1 flex items-center gap-1 text-[12px] text-muted-foreground">
             <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
             {business.rating} · {business.recommendations} recommendations

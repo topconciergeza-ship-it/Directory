@@ -1,0 +1,33 @@
+export function buildCategories(businesses) {
+  const counts = new Map();
+  businesses.forEach((b) => {
+    counts.set(b.category, (counts.get(b.category) || 0) + 1);
+  });
+  return Array.from(counts.entries())
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function telHref(phone) {
+  if (!phone) return null;
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}
+
+export function mapsUrl(business) {
+  const query = [business.name, business.area].filter(Boolean).join(" ");
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+export function initials(name) {
+  return name
+    .replace(/[^A-Za-z\s]/g, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+}
+
+export function sortAlphabetically(businesses) {
+  return [...businesses].sort((a, b) => a.name.localeCompare(b.name));
+}

@@ -1,0 +1,83 @@
+{
+  "name": "Business",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Business name as listed in the directory"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-safe identifier used for the listing page"
+    },
+    "category": {
+      "type": "string",
+      "description": "Directory category, e.g. Plumbing or Garden Services"
+    },
+    "description": {
+      "type": "string",
+      "description": "The business's own description of its services"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Primary contact number"
+    },
+    "phoneAlt": {
+      "type": "string",
+      "description": "Second contact number, when the business lists one"
+    },
+    "email": {
+      "type": "string",
+      "description": "Contact email address"
+    },
+    "area": {
+      "type": "string",
+      "description": "Suburb, street address or service area"
+    },
+    "image": {
+      "type": "string",
+      "description": "Listing image URL"
+    },
+    "website": {
+      "type": "string",
+      "description": "Business website URL"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shown in the featured row on the home screen"
+    },
+    "rating": {
+      "type": "number",
+      "description": "Community rating out of 5, when the business has one"
+    },
+    "recommendations": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of community recommendations"
+    }
+  },
+  "required": [
+    "name",
+    "slug",
+    "category"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

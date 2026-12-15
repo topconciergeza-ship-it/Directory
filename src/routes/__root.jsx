@@ -3,6 +3,7 @@ import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
+import Layout from "@/components/Layout";
 import { Base44Scripts } from "base44:document";
 import appCss from "@/index.css?url";
 
@@ -11,12 +12,18 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Base44 App" },
-      { name: "description", content: "A full-stack Base44 app built with TanStack Start." },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { title: "Durbanville Business Directory" },
+      { name: "description", content: "Browse recommended local businesses in Durbanville, Cape Town. Call, email or find them on the map." },
+      { name: "theme-color", content: "#fbf7f1" },
     ],
-    // No icon link: the platform adds the app's logo when serving.
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@300..700&display=swap",
+      },
       { rel: "stylesheet", href: appCss },
     ],
   }),
@@ -29,7 +36,9 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <AuthProvider>
-      <Outlet />
+      <Layout>
+        <Outlet />
+      </Layout>
       <Toaster />
     </AuthProvider>
   );

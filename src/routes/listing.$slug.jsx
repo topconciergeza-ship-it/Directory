@@ -1,0 +1,164 @@
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { ArrowLeft, Phone, Mail, Globe, MapPin, Star, Heart } from "lucide-react";
+import { useSaved } from "@/hooks/useSaved";
+import { listBusinesses } from "@/lib/server-fns";
+import { telHref, mapsUrl } from "@/lib/directory";
+import Thumb from "@/components/Thumb";
+
+export const Route = createFileRoute("/listing/$slug")({
+  head: ({ params, loaderData }) => {
+    const business = (loaderData ?? []).find((b) => b.slug === params?.slug);
+    const title = business
+      ? `${business.name} · ${business.category} | Durbanville Directory`
+      : "Durbanville Business Directory";
+    const description = business?.description
+      ? business.description.replace(/\s+/g, " ").slice(0, 155)
+      : "Contact details, area and services for this Durbanville business.";
+    return { meta: [{ title }, { name: "description", content: description }] };
+  },
+  loader: () => listBusinesses(),
+  component: ListingPage,
+});
+
+function ListingPage() {
+  const { slug } = Route.useParams();
+  const businesses = Route.useLoaderData();
+  const { isSaved, toggle } = useSaved();
+  const router = useRouter();
+
+  const business = businesses.find((b) => b.slug === slug);
+
+  if (!business) {
+    return (
+      <div className="px-5 pt-16 text-center">
+        <p className="font-display text-2xl">Business not found</p>
+        <Link to="/" className="mt-4 inline-block text-sm text-primary underline">
+          Back to the directory
+        </Link>
+      </div>
+    );
+  }
+
+  const phoneHref = telHref(business.phone);
+  const saved = isSaved(business.slug);
+  const actions = [
+    phoneHref && { label: "Call", icon: Phone, href: phoneHref, primary: true },
+    business.email && { label: "Email", icon: Mail, href: `mailto:${business.email}` },
+    business.website && { label: "Website", icon: Globe, href: business.website },
+    { label: "Map", icon: MapPin, href: mapsUrl(business) },
+  ].filter(Boolean);
+
+  return (
+    <div>
+      <div className="relative h-[250px] w-full overflow-hidden">
+        <Thumb business={business} className="h-full w-full" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/10" />
+        <button
+          onClick={() => router.history.back()}
+          aria-label="Back"
+          className="absolute left-4 top-5 grid h-9 w-9 place-items-center rounded-full bg-background/90 text-foreground backdrop-blur"
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </button>
+        <div className="absolute right-4 top-5 flex items-center gap-2">
+          {business.featured ? (
+            <span className="rounded-full bg-background/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] backdrop-blur">
+              Featured
+            </span>
+          ) : null}
+          <button
+            onClick={() => toggle(business.slug)}
+            aria-label={saved ? "Remove from saved" : "Save business"}
+            className="grid h-9 w-9 place-items-center rounded-full bg-background/90 backdrop-blur"
+          >
+            <Heart className={`h-4 w-4 ${saved ? "fill-destructive text-destructive" : "text-foreground"}`} />
+          </button>
+        </div>
+      </div>
+
+      <div className="relative -mt-6 rounded-t-[26px] bg-background px-5 pb-8 pt-6">
+        <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-primary">{business.category}</p>
+        <h1 className="mt-2 font-display text-[28px] leading-[1.1] tracking-tight text-foreground">
+          {business.name}
+        </h1>
+
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+          {business.area ? (
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="h-3 w-3" /> {business.area}
+            </span>
+          ) : null}
+          {business.rating ? (
+            <span className="inline-flex items-center gap-1">
+              <Star className="h-3 w-3 fill-amber-500 text-amber-500" /> {business.rating} ·{" "}
+              {business.recommendations} recommendations
+            </span>
+          ) : null}
+        </div>
+
+        <div className="mt-5 grid grid-cols-2 gap-2.5">
+          {actions.map(({ label, icon: Icon, href, primary }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className={`flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[13px] font-medium transition active:scale-[0.98] ${
+                primary
+                  ? "bg-primary text-primary-foreground"
+                  : "border border-border bg-card text-foreground"
+              }`}
+            >
+              <Icon className="h-4 w-4" /> {label}
+            </a>
+          ))}
+        </div>
+
+        {business.phoneAlt ? (
+          <a
+            href={telHref(business.phoneAlt)}
+            className="mt-2 flex items-center justify-center gap-2 rounded-2xl border border-border bg-card px-3 py-3 text-[13px] font-medium text-foreground"
+          >
+            <Phone className="h-4 w-4" /> Also call {business.phoneAlt}
+          </a>
+        ) : null}
+
+        <div className="mt-7">
+          <h2 className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">About</h2>
+          <p className="mt-2.5 whitespace-pre-line text-[13.5px] leading-[1.7] text-foreground/85">
+            {business.description || "Contact the business directly for more information."}
+          </p>
+        </div>
+
+        <div className="mt-7 space-y-2 rounded-2xl border border-border/70 bg-card p-4 text-[13px]">
+          {business.phone ? (
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-muted-foreground">Phone</span>
+              <a href={phoneHref} className="font-medium text-foreground">
+                {business.phone}
+              </a>
+            </div>
+          ) : null}
+          {business.email ? (
+            <div className="flex items-center justify-between gap-3">
+              <span className="shrink-0 text-muted-foreground">Email</span>
+              <a href={`mailto:${business.email}`} className="truncate font-medium text-foreground">
+                {business.email}
+              </a>
+            </div>
+          ) : null}
+          {business.area ? (
+            <div className="flex items-center justify-between gap-3">
+              <span className="shrink-0 text-muted-foreground">Area</span>
+              <span className="text-right font-medium text-foreground">{business.area}</span>
+            </div>
+          ) : null}
+        </div>
+
+        <p className="mt-6 text-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground/70">
+          Listed by Top Concierge
+        </p>
+      </div>
+    </div>
+  );
+}

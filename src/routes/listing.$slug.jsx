@@ -5,6 +5,7 @@ import { useSaved } from "@/hooks/useSaved";
 import { businessesQuery } from "@/lib/businessesQuery";
 import { telHref, mapsUrl } from "@/lib/directory";
 import Thumb from "@/components/Thumb";
+import ShareButton from "@/components/ShareButton";
 
 export const Route = createFileRoute("/listing/$slug")({
   head: ({ params, loaderData }) => {
@@ -73,6 +74,7 @@ function ListingPage() {
               Featured
             </span>
           ) : null}
+          <ShareButton name={business.name} slug={business.slug} />
           <button
             onClick={() => toggle(business.slug)}
             aria-label={saved ? "Remove from saved" : "Save business"}

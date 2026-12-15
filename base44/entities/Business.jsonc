@@ -55,44 +55,6 @@
       "type": "number",
       "default": 0,
       "description": "Number of community recommendations"
-    },
-    "google_place_id": {
-      "type": "string",
-      "description": "Google Maps place id this listing was matched to"
-    },
-    "google_rating": {
-      "type": "number",
-      "description": "Star rating from Google reviews, out of 5"
-    },
-    "google_review_count": {
-      "type": "number",
-      "description": "Number of Google reviews behind that rating"
-    },
-    "google_reviews": {
-      "type": "array",
-      "description": "Recent Google reviews shown on the listing page",
-      "items": {
-        "type": "object",
-        "properties": {
-          "author": {
-            "type": "string"
-          },
-          "rating": {
-            "type": "number"
-          },
-          "text": {
-            "type": "string"
-          },
-          "when": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "google_reviews_updated": {
-      "type": "string",
-      "format": "date-time",
-      "description": "When the Google rating and reviews were last fetched"
     }
   },
   "required": [

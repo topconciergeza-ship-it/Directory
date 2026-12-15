@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Store, LayoutGrid, Heart } from "lucide-react";
 
 const items = [
@@ -7,18 +7,30 @@ const items = [
   { to: "/saved", label: "Saved", icon: Heart, exact: false },
 ];
 
+// The floating bar floats exactly 8px above the bottom edge; any safe-area inset
+// beyond those 8px stays inside the bar as padding, never on a wrapper.
+const floatingPadding = "max(10px, calc(env(safe-area-inset-bottom, 0px) - 8px))";
+
 export default function BottomNav({ native = false }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  // Re-selecting the tab you are already on returns to its root.
+  const onTabClick = (to) => {
+    if (pathname === to) window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   if (native) {
     // Store app: edge-to-edge system-style tab bar.
     return (
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-card/95 text-muted-foreground backdrop-blur-xl">
+      <nav className="no-select safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-card/95 text-muted-foreground backdrop-blur-xl">
         <div className="grid grid-cols-3">
           {items.map(({ to, label, icon: Icon, exact }) => (
             <Link
               key={to}
               to={to}
               activeOptions={{ exact }}
-              className="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-medium tracking-wide"
+              onClick={() => onTabClick(to)}
+              className="flex min-h-[48px] flex-col items-center justify-center gap-1 text-[12px] font-medium tracking-wide"
               activeProps={{ className: "text-primary" }}
             >
               <Icon className="h-[22px] w-[22px]" strokeWidth={1.8} />
@@ -31,21 +43,23 @@ export default function BottomNav({ native = false }) {
   }
 
   return (
-    <nav className="fixed bottom-0 left-1/2 z-40 w-full max-w-[520px] -translate-x-1/2 safe-bottom">
-      <div className="mx-3 mb-3 grid grid-cols-3 gap-1 rounded-[22px] border border-border/80 bg-card/90 p-1.5 shadow-[0_10px_40px_rgba(40,30,20,0.14)] backdrop-blur-xl">
-        {items.map(({ to, label, icon: Icon, exact }) => (
-          <Link
-            key={to}
-            to={to}
-            activeOptions={{ exact }}
-            className="flex flex-col items-center gap-1 rounded-[16px] py-2 text-[10px] font-medium tracking-wide text-muted-foreground transition-colors"
-            activeProps={{ className: "bg-primary text-primary-foreground" }}
-          >
-            <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
-            {label}
-          </Link>
-        ))}
-      </div>
+    <nav
+      style={{ paddingBottom: floatingPadding }}
+      className="no-select fixed inset-x-0 bottom-2 z-40 mx-3 grid grid-cols-3 gap-1 rounded-[22px] border border-border/80 bg-card/90 px-1.5 pt-1.5 shadow-[0_10px_40px_rgba(40,30,20,0.14)] backdrop-blur-xl"
+    >
+      {items.map(({ to, label, icon: Icon, exact }) => (
+        <Link
+          key={to}
+          to={to}
+          activeOptions={{ exact }}
+          onClick={() => onTabClick(to)}
+          className="flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-[16px] text-[12px] font-medium tracking-wide text-muted-foreground transition-colors"
+          activeProps={{ className: "bg-primary text-primary-foreground" }}
+        >
+          <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
+          {label}
+        </Link>
+      ))}
     </nav>
   );
 }

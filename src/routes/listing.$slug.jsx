@@ -1,7 +1,8 @@
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Phone, Mail, Globe, MapPin, Star, Heart } from "lucide-react";
 import { useSaved } from "@/hooks/useSaved";
-import { listBusinesses } from "@/lib/server-fns";
+import { businessesQuery } from "@/lib/businessesQuery";
 import { telHref, mapsUrl } from "@/lib/directory";
 import Thumb from "@/components/Thumb";
 
@@ -16,17 +17,23 @@ export const Route = createFileRoute("/listing/$slug")({
       : "Contact details, area and services for this Durbanville business.";
     return { meta: [{ title }, { name: "description", content: description }] };
   },
-  loader: () => listBusinesses(),
+  loader: ({ context }) => context.queryClient.ensureQueryData(businessesQuery),
   component: ListingPage,
 });
 
 function ListingPage() {
   const { slug } = Route.useParams();
-  const businesses = Route.useLoaderData();
+  const { data: businesses } = useSuspenseQuery(businessesQuery);
   const { isSaved, toggle } = useSaved();
   const router = useRouter();
 
   const business = businesses.find((b) => b.slug === slug);
+
+  // History back, falling back to the directory when there is nothing to pop.
+  const goBack = () => {
+    if (window.history.length > 1) router.history.back();
+    else router.navigate({ to: "/" });
+  };
 
   if (!business) {
     return (
@@ -54,22 +61,22 @@ function ListingPage() {
         <Thumb business={business} className="h-full w-full" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/10" />
         <button
-          onClick={() => router.history.back()}
+          onClick={goBack}
           aria-label="Back"
-          className="absolute left-4 top-5 grid h-9 w-9 place-items-center rounded-full bg-background/90 text-foreground backdrop-blur"
+          className="no-select absolute left-4 top-5 grid h-11 w-11 place-items-center rounded-full bg-background/90 text-foreground backdrop-blur"
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
         <div className="absolute right-4 top-5 flex items-center gap-2">
           {business.featured ? (
-            <span className="rounded-full bg-background/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] backdrop-blur">
+            <span className="rounded-full bg-background/90 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.12em] backdrop-blur">
               Featured
             </span>
           ) : null}
           <button
             onClick={() => toggle(business.slug)}
             aria-label={saved ? "Remove from saved" : "Save business"}
-            className="grid h-9 w-9 place-items-center rounded-full bg-background/90 backdrop-blur"
+            className="no-select grid h-11 w-11 place-items-center rounded-full bg-background/90 backdrop-blur"
           >
             <Heart className={`h-4 w-4 ${saved ? "fill-destructive text-destructive" : "text-foreground"}`} />
           </button>
@@ -77,7 +84,7 @@ function ListingPage() {
       </div>
 
       <div className="relative -mt-6 rounded-t-[26px] bg-background px-5 pb-8 pt-6">
-        <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-primary">{business.category}</p>
+        <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-primary">{business.category}</p>
         <h1 className="mt-2 font-display text-[28px] leading-[1.1] tracking-tight text-foreground">
           {business.name}
         </h1>
@@ -103,7 +110,7 @@ function ListingPage() {
               href={href}
               target={href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
-              className={`flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[13px] font-medium transition active:scale-[0.98] ${
+              className={`no-select flex min-h-[44px] items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[13px] font-medium transition active:scale-[0.98] ${
                 primary
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-card text-foreground"
@@ -117,14 +124,14 @@ function ListingPage() {
         {business.phoneAlt ? (
           <a
             href={telHref(business.phoneAlt)}
-            className="mt-2 flex items-center justify-center gap-2 rounded-2xl border border-border bg-card px-3 py-3 text-[13px] font-medium text-foreground"
+            className="no-select mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-border bg-card px-3 py-3 text-[13px] font-medium text-foreground"
           >
             <Phone className="h-4 w-4" /> Also call {business.phoneAlt}
           </a>
         ) : null}
 
         <div className="mt-7">
-          <h2 className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">About</h2>
+          <h2 className="text-[12px] font-medium uppercase tracking-[0.18em] text-muted-foreground">About</h2>
           <p className="mt-2.5 whitespace-pre-line text-[13.5px] leading-[1.7] text-foreground/85">
             {business.description || "Contact the business directly for more information."}
           </p>
@@ -155,7 +162,7 @@ function ListingPage() {
           ) : null}
         </div>
 
-        <p className="mt-6 text-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground/70">
+        <p className="mt-6 text-center text-[12px] uppercase tracking-[0.18em] text-muted-foreground/70">
           Listed by Top Concierge
         </p>
       </div>

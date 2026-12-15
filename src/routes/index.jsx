@@ -2,11 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Search, X, ArrowRight } from "lucide-react";
-import { buildCategories, sortAlphabetically } from "@/lib/directory";
+import { buildCategories, sortAlphabetically, sortDirectory } from "@/lib/directory";
 import { businessesQuery } from "@/lib/businessesQuery";
 import FeaturedCard from "@/components/FeaturedCard";
 import ListingRow from "@/components/ListingRow";
 import PullToRefresh from "@/components/PullToRefresh";
+
+const SORT_OPTIONS = [
+  { id: "asc", label: "A–Z" },
+  { id: "desc", label: "Z–A" },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,18 +31,20 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const { data: businesses } = useSuspenseQuery(businessesQuery);
   const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("asc");
 
   const categories = useMemo(() => buildCategories(businesses), [businesses]);
   const featured = useMemo(() => businesses.filter((b) => b.featured), [businesses]);
-  const all = useMemo(() => sortAlphabetically(businesses), [businesses]);
+  const alphabetical = useMemo(() => sortAlphabetically(businesses), [businesses]);
+  const all = useMemo(() => sortDirectory(businesses, sort), [businesses, sort]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return all.filter((b) =>
+    return alphabetical.filter((b) =>
       [b.name, b.category, b.description, b.area].filter(Boolean).join(" ").toLowerCase().includes(q)
     );
-  }, [query, all]);
+  }, [query, alphabetical]);
 
   const searching = query.trim().length > 0;
 
@@ -149,7 +156,22 @@ function HomePage() {
                 <h2 className="text-[12px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                   All businesses
                 </h2>
-                <span className="text-[12px] text-muted-foreground">A–Z</span>
+                <div className="no-select flex items-center gap-0.5 rounded-full border border-border bg-card p-0.5">
+                  {SORT_OPTIONS.map((option) => (
+                    <button
+                      key={option.id}
+                      onClick={() => setSort(option.id)}
+                      aria-pressed={sort === option.id}
+                      className={
+                        sort === option.id
+                          ? "rounded-full bg-primary px-2.5 py-1 text-[12px] text-primary-foreground"
+                          : "rounded-full px-2.5 py-1 text-[12px] text-muted-foreground"
+                      }
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
               </div>
               <div className="space-y-2">
                 {all.map((b) => (

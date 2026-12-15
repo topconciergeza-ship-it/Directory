@@ -31,3 +31,12 @@ export function initials(name) {
 export function sortAlphabetically(businesses) {
   return [...businesses].sort((a, b) => a.name.localeCompare(b.name));
 }
+
+// Featured listings lead the directory, then everything else by name.
+export function sortDirectory(businesses, direction = "asc") {
+  const sign = direction === "desc" ? -1 : 1;
+  return [...businesses].sort((a, b) => {
+    if (!!a.featured !== !!b.featured) return a.featured ? -1 : 1;
+    return sign * a.name.localeCompare(b.name);
+  });
+}

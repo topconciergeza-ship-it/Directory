@@ -8,7 +8,7 @@ export default function Thumb({ business, className = "" }) {
         src={business.image}
         alt={business.name}
         fittingType="fill"
-        className={`shrink-0 overflow-hidden bg-secondary ${className}`}
+        className={`shrink-0 overflow-hidden bg-secondary object-cover ${className}`}
       />
     );
   }

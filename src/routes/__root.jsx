@@ -15,7 +15,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Durbanville Business Directory" },
+      { title: "Top Concierge Business Directory" },
       { name: "description", content: "Browse recommended local businesses in Durbanville, Cape Town. Call, email or find them on the map." },
       // Kept in step with the active scheme by <ThemeColor />.
       { name: "theme-color", content: "#fbf7f1" },

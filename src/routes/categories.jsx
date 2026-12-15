@@ -9,7 +9,7 @@ import PullToRefresh from "@/components/PullToRefresh";
 export const Route = createFileRoute("/categories")({
   head: () => ({
     meta: [
-      { title: "All Categories | Durbanville Business Directory" },
+      { title: "All Categories | Business Directory" },
       { name: "description", content: "Every business category in the Durbanville directory." },
     ],
   }),

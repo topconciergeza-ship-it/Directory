@@ -8,7 +8,7 @@ import PullToRefresh from "@/components/PullToRefresh";
 
 export const Route = createFileRoute("/saved")({
   head: () => ({
-    meta: [{ title: "Saved Businesses | Durbanville Directory" }],
+    meta: [{ title: "Saved Businesses | Business Directory" }],
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(businessesQuery),
   component: SavedPage,

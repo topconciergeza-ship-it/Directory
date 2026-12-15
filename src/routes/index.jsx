@@ -16,7 +16,7 @@ const SORT_OPTIONS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Durbanville Business Directory | Top Concierge" },
+      { title: "Business Directory | Top Concierge" },
       {
         name: "description",
         content:
@@ -54,7 +54,7 @@ function HomePage() {
         <header className="px-5 pt-8">
           <div className="flex items-center justify-between">
             <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
-              Top Concierge · Durbanville
+              Top Concierge
             </p>
             <span className="rounded-full border border-border bg-card px-2.5 py-1 text-[12px] tracking-wide text-muted-foreground">
               {businesses.length} listed

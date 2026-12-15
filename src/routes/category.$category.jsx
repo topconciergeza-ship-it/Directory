@@ -9,7 +9,7 @@ import ListingRow from "@/components/ListingRow";
 export const Route = createFileRoute("/category/$category")({
   head: ({ params }) => ({
     meta: [
-      { title: `${params.category} in Durbanville | Business Directory` },
+      { title: `${params.category} | Business Directory` },
       { name: "description", content: `Recommended ${params.category.toLowerCase()} businesses in Durbanville.` },
     ],
   }),

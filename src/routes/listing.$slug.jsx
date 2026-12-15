@@ -12,8 +12,8 @@ export const Route = createFileRoute("/listing/$slug")({
   head: ({ params, loaderData }) => {
     const business = (loaderData ?? []).find((b) => b.slug === params?.slug);
     const title = business
-      ? `${business.name} · ${business.category} | Durbanville Directory`
-      : "Durbanville Business Directory";
+      ? `${business.name} · ${business.category} | Business Directory`
+      : "Business Directory";
     const description = business?.description
       ? business.description.replace(/\s+/g, " ").slice(0, 155)
       : "Contact details, area and services for this Durbanville business.";

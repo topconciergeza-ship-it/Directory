@@ -66,8 +66,7 @@ function HomePage() {
             Directory
           </h1>
           <p className="mt-3 max-w-[330px] text-[13.5px] leading-relaxed text-muted-foreground">
-            Recommended local businesses, vetted and approved. For residents, visitors and business owners in
-            Durbanville.
+            Recommended local businesses, vetted and approved. For residents, visitors and business owners.
           </p>
         </header>
 

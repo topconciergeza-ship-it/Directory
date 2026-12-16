@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
+import DeleteAccountDialog from "@/components/DeleteAccountDialog";
 
 export const Route = createFileRoute("/_authed/account")({
   head: () => ({ meta: [{ title: "Your account | Top Concierge" }] }),
@@ -38,6 +39,8 @@ function AccountPage() {
       >
         <LogOut className="h-4 w-4" /> Sign out
       </button>
+
+      <DeleteAccountDialog />
     </div>
   );
 }

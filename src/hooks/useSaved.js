@@ -2,6 +2,15 @@ import { useEffect, useState } from "react";
 
 const KEY = "topconcierge_saved_listings";
 
+// Used when an account is deleted: the saved listings go with it.
+export function clearSaved() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* ignore unwritable storage */
+  }
+}
+
 export function useSaved() {
   const [slugs, setSlugs] = useState([]);
 

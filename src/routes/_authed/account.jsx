@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { LogOut } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LogOut, TrendingUp } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import DeleteAccountDialog from "@/components/DeleteAccountDialog";
 

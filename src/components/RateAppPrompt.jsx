@@ -45,8 +45,8 @@ export default function RateAppPrompt() {
     <div className="mt-6 rounded-2xl border border-border bg-card p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[13px] font-medium text-foreground">Enjoying Top Concierge?</p>
-          <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
+          <p className="text-[14px] font-medium text-foreground">Enjoying Top Concierge?</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
             A quick rating helps other locals find businesses they can trust.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function RateAppPrompt() {
             target="_blank"
             rel="noreferrer"
             onClick={() => saveState({ rated: true })}
-            className="no-select flex min-h-[44px] items-center justify-center gap-2 rounded-2xl bg-primary px-3 py-3 text-[13px] font-medium text-primary-foreground transition active:scale-[0.98]"
+            className="no-select flex min-h-[44px] items-center justify-center gap-2 rounded-2xl bg-primary px-3 py-3 text-[14px] font-medium text-primary-foreground transition active:scale-[0.98]"
           >
             <Star className="h-4 w-4 fill-amber-400 text-amber-400" /> Rate on {storeName(platform)}
           </a>
@@ -82,7 +82,7 @@ export default function RateAppPrompt() {
           saveState({ snoozedUntil: Date.now() + SNOOZE_DAYS * 86400000 });
           setVisible(false);
         }}
-        className="no-select mt-1 w-full py-2 text-[12px] text-muted-foreground"
+        className="no-select mt-1 w-full py-2 text-[13px] text-muted-foreground"
       >
         Maybe later
       </button>

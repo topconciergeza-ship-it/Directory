@@ -11,7 +11,10 @@ export default function Layout({ children }) {
   // Resolved after mount so the server and the first client render agree.
   const [native, setNative] = useState(false);
   useEffect(() => {
-    setNative(isNativeApp());
+    const isNative = isNativeApp();
+    setNative(isNative);
+    // Store-app-only behaviour (overscroll lock, unselectable chrome) hangs off this class.
+    document.documentElement.classList.toggle("native-app", isNative);
   }, []);
 
   return (
@@ -21,7 +24,7 @@ export default function Layout({ children }) {
         className={
           native
             ? "safe-top flex min-h-screen w-full flex-col overscroll-y-contain bg-background"
-            : "safe-top mx-auto flex min-h-screen w-full max-w-[520px] flex-col overscroll-y-contain bg-background md:border-x md:border-border/60 md:shadow-[0_0_80px_rgba(40,30,20,0.06)]"
+            : "safe-top mx-auto flex min-h-screen w-full max-w-[520px] flex-col bg-background md:border-x md:border-border/60 md:shadow-[0_0_80px_rgba(40,30,20,0.06)]"
         }
       >
         <PageTransition>{children}</PageTransition>

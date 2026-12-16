@@ -26,7 +26,7 @@ function CategoriesPage() {
       <div className="pb-6">
         <header className="px-5 pt-8">
           <h1 className="font-display text-[30px] leading-tight tracking-tight">Categories</h1>
-          <p className="mt-2 text-[13px] text-muted-foreground">
+          <p className="mt-2 text-[14px] text-muted-foreground">
             {categories.length} categories · {businesses.length} businesses
           </p>
         </header>
@@ -39,9 +39,9 @@ function CategoriesPage() {
               params={{ category: c.name }}
               className="flex flex-col justify-between rounded-2xl border border-border/70 bg-card p-3.5 transition active:scale-[0.98]"
             >
-              <p className="text-[13.5px] font-medium leading-snug text-foreground">{c.name}</p>
+              <p className="text-[14px] font-medium leading-snug text-foreground">{c.name}</p>
               <div className="mt-4 flex items-center justify-between">
-                <span className="text-[12px] text-muted-foreground">
+                <span className="text-[13px] text-muted-foreground">
                   {c.count} {c.count === 1 ? "business" : "businesses"}
                 </span>
                 <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60" />

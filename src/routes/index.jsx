@@ -54,10 +54,10 @@ function HomePage() {
       <div>
         <header className="px-5 pt-8">
           <div className="flex items-center justify-between">
-            <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="text-[13px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
               Top Concierge
             </p>
-            <span className="rounded-full border border-border bg-card px-2.5 py-1 text-[12px] tracking-wide text-muted-foreground">
+            <span className="rounded-full border border-border bg-card px-2.5 py-1 text-[13px] tracking-wide text-muted-foreground">
               {businesses.length} listed
             </span>
           </div>
@@ -66,12 +66,12 @@ function HomePage() {
             <br />
             Directory
           </h1>
-          <p className="mt-3 max-w-[330px] text-[13.5px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-[330px] text-[14px] leading-relaxed text-muted-foreground">
             Recommended local businesses, vetted and approved. For residents, visitors and business owners.
           </p>
         </header>
 
-        <div className="sticky top-0 z-20 mt-5 bg-background/90 px-5 py-3 backdrop-blur-xl">
+        <div className="sticky sticky-safe z-20 mt-5 bg-background/90 px-5 py-3 backdrop-blur-xl">
           <div className="flex items-center gap-2.5 rounded-2xl border border-border bg-card px-3.5 py-1.5">
             <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
             <input
@@ -96,7 +96,7 @@ function HomePage() {
 
         {searching ? (
           <section className="px-5 pb-4">
-            <p className="mb-3 text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="mb-3 text-[13px] uppercase tracking-[0.14em] text-muted-foreground">
               {results.length} {results.length === 1 ? "result" : "results"}
             </p>
             <div className="space-y-2">
@@ -114,10 +114,10 @@ function HomePage() {
           <>
             <section className="mt-2">
               <div className="mb-3 flex items-center justify-between px-5">
-                <h2 className="text-[12px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                <h2 className="text-[13px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                   Browse by category
                 </h2>
-                <Link to="/categories" className="flex items-center gap-1 text-[12px] text-primary">
+                <Link to="/categories" className="flex items-center gap-1 text-[13px] text-primary">
                   All {categories.length} <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
@@ -127,10 +127,10 @@ function HomePage() {
                     key={c.name}
                     to="/category/$category"
                     params={{ category: c.name }}
-                    className="no-select shrink-0 rounded-full border border-border bg-card px-3.5 py-2 text-xs text-foreground transition active:scale-95"
+                    className="no-select flex min-h-[44px] shrink-0 items-center rounded-full border border-border bg-card px-3.5 text-[14px] text-foreground transition active:scale-95"
                   >
                     {c.name}
-                    <span className="ml-1.5 text-[12px] text-muted-foreground">{c.count}</span>
+                    <span className="ml-1.5 text-[13px] text-muted-foreground">{c.count}</span>
                   </Link>
                 ))}
               </div>
@@ -139,7 +139,7 @@ function HomePage() {
             {featured.length > 0 ? (
               <section className="mt-8">
                 <div className="mb-3 flex items-center justify-between px-5">
-                  <h2 className="text-[12px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                  <h2 className="text-[13px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                     Featured
                   </h2>
                 </div>
@@ -153,7 +153,7 @@ function HomePage() {
 
             <section className="mt-8 px-5">
               <div className="mb-3 flex items-baseline justify-between">
-                <h2 className="text-[12px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                <h2 className="text-[13px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                   All businesses
                 </h2>
                 <div className="no-select flex items-center gap-0.5 rounded-full border border-border bg-card p-0.5">
@@ -164,8 +164,8 @@ function HomePage() {
                       aria-pressed={sort === option.id}
                       className={
                         sort === option.id
-                          ? "rounded-full bg-primary px-2.5 py-1 text-[12px] text-primary-foreground"
-                          : "rounded-full px-2.5 py-1 text-[12px] text-muted-foreground"
+                          ? "flex min-h-[44px] items-center rounded-full bg-primary px-3 text-[13px] text-primary-foreground"
+                          : "flex min-h-[44px] items-center rounded-full px-3 text-[13px] text-muted-foreground"
                       }
                     >
                       {option.label}
@@ -190,15 +190,15 @@ function HomePage() {
             className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-4"
           >
             <div>
-              <p className="text-[13px] font-medium text-foreground">Own a local business?</p>
-              <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
+              <p className="text-[14px] font-medium text-foreground">Own a local business?</p>
+              <p className="mt-0.5 text-[13px] leading-relaxed text-muted-foreground">
                 Get it listed in the Durbanville directory.
               </p>
             </div>
             <ArrowRight className="h-4 w-4 shrink-0 text-primary" />
           </a>
           <RateAppPrompt />
-          <p className="mt-6 text-center text-[12px] uppercase tracking-[0.18em] text-muted-foreground/70">
+          <p className="mt-6 text-center text-[13px] uppercase tracking-[0.18em] text-muted-foreground/70">
             Curated by Top Concierge
           </p>
         </footer>

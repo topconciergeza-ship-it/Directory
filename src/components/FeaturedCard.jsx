@@ -10,13 +10,13 @@ export default function FeaturedCard({ business }) {
     >
       <div className="relative aspect-[4/3] w-full">
         <Thumb business={business} className="h-full w-full" />
-        <span className="absolute left-2.5 top-2.5 rounded-full bg-background/90 px-2 py-0.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground backdrop-blur">
+        <span className="absolute left-2.5 top-2.5 rounded-full bg-background/90 px-2 py-0.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-foreground backdrop-blur">
           Featured
         </span>
       </div>
       <div className="p-3.5">
         <p className="truncate text-[14px] font-medium leading-snug text-foreground">{business.name}</p>
-        <p className="mt-1 truncate text-[12px] uppercase tracking-[0.1em] text-muted-foreground">
+        <p className="mt-1 truncate text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
           {business.category}
         </p>
       </div>

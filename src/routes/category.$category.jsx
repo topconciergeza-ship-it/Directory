@@ -38,12 +38,12 @@ function CategoryPage() {
       <header className="px-5 pt-8">
         <button
           onClick={goBack}
-          className="no-select -ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 text-[12px] text-muted-foreground"
+          className="no-select -ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 text-[13px] text-muted-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Categories
         </button>
         <h1 className="mt-2 font-display text-[30px] leading-tight tracking-tight">{category}</h1>
-        <p className="mt-2 text-[13px] text-muted-foreground">
+        <p className="mt-2 text-[14px] text-muted-foreground">
           {matches.length} {matches.length === 1 ? "business" : "businesses"} listed
         </p>
       </header>

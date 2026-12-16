@@ -12,17 +12,17 @@ export default function ListingRow({ business }) {
       <Thumb business={business} className="h-14 w-14 rounded-xl" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-[15px] font-medium leading-snug text-foreground">{business.name}</p>
-        <p className="mt-0.5 truncate text-[12px] text-muted-foreground">
+        <p className="mt-0.5 truncate text-[14px] text-muted-foreground">
           {business.category}
           {business.area ? ` · ${business.area}` : ""}
         </p>
         {business.google_rating ? (
-          <p className="mt-1 flex items-center gap-1 text-[12px] text-muted-foreground">
+          <p className="mt-1 flex items-center gap-1 text-[13px] text-muted-foreground">
             <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
             {business.google_rating.toFixed(1)} · {business.google_review_count} Google reviews
           </p>
         ) : business.rating ? (
-          <p className="mt-1 flex items-center gap-1 text-[12px] text-muted-foreground">
+          <p className="mt-1 flex items-center gap-1 text-[13px] text-muted-foreground">
             <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
             {business.rating} · {business.recommendations} recommendations
           </p>

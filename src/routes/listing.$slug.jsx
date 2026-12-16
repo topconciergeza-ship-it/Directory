@@ -87,12 +87,12 @@ function ListingPage() {
       </div>
 
       <div className="relative -mt-6 rounded-t-[26px] bg-background px-5 pb-8 pt-6">
-        <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-primary">{business.category}</p>
+        <p className="text-[13px] font-medium uppercase tracking-[0.18em] text-primary">{business.category}</p>
         <h1 className="mt-2 font-display text-[28px] leading-[1.1] tracking-tight text-foreground">
           {business.name}
         </h1>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
           {business.area ? (
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3 w-3" /> {business.area}
@@ -118,7 +118,7 @@ function ListingPage() {
               href={href}
               target={href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
-              className={`no-select flex min-h-[44px] items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[13px] font-medium transition active:scale-[0.98] ${
+              className={`no-select flex min-h-[44px] items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[14px] font-medium transition active:scale-[0.98] ${
                 primary
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-card text-foreground"
@@ -133,7 +133,7 @@ function ListingPage() {
           href={googleReviewUrl(business)}
           target="_blank"
           rel="noreferrer"
-          className="no-select mt-2.5 flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-border bg-card px-3 py-3 text-[13px] font-medium text-foreground transition active:scale-[0.98]"
+          className="no-select mt-2.5 flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-border bg-card px-3 py-3 text-[14px] font-medium text-foreground transition active:scale-[0.98]"
         >
           <Star className="h-4 w-4 fill-amber-500 text-amber-500" /> Rate on Google
         </a>
@@ -141,22 +141,22 @@ function ListingPage() {
         {business.phoneAlt ? (
           <a
             href={telHref(business.phoneAlt)}
-            className="no-select mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-border bg-card px-3 py-3 text-[13px] font-medium text-foreground"
+            className="no-select mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-border bg-card px-3 py-3 text-[14px] font-medium text-foreground"
           >
             <Phone className="h-4 w-4" /> Also call {business.phoneAlt}
           </a>
         ) : null}
 
         <div className="mt-7">
-          <h2 className="text-[12px] font-medium uppercase tracking-[0.18em] text-muted-foreground">About</h2>
-          <p className="mt-2.5 whitespace-pre-line text-[13.5px] leading-[1.7] text-foreground/85">
+          <h2 className="text-[13px] font-medium uppercase tracking-[0.18em] text-muted-foreground">About</h2>
+          <p className="mt-2.5 whitespace-pre-line text-[14px] leading-[1.7] text-foreground/85">
             {business.description || "Contact the business directly for more information."}
           </p>
         </div>
 
         <GoogleReviews business={business} />
 
-        <div className="mt-7 space-y-2 rounded-2xl border border-border/70 bg-card p-4 text-[13px]">
+        <div className="mt-7 space-y-2 rounded-2xl border border-border/70 bg-card p-4 text-[14px]">
           {business.phone ? (
             <div className="flex items-center justify-between gap-3">
               <span className="text-muted-foreground">Phone</span>
@@ -181,7 +181,7 @@ function ListingPage() {
           ) : null}
         </div>
 
-        <p className="mt-6 text-center text-[12px] uppercase tracking-[0.18em] text-muted-foreground/70">
+        <p className="mt-6 text-center text-[13px] uppercase tracking-[0.18em] text-muted-foreground/70">
           Listed by Top Concierge
         </p>
       </div>

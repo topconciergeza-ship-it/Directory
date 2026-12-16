@@ -111,13 +111,20 @@
   }
 
   html {
-    overscroll-behavior: none;
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Store app only: the WebView never rubber-bands the page. */
+  html.native-app {
+    overscroll-behavior: none;
   }
 
   body {
     @apply bg-background text-foreground font-body antialiased;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  html.native-app body {
     overscroll-behavior: none;
   }
 
@@ -143,8 +150,12 @@
   .safe-top {
     padding-top: env(safe-area-inset-top);
   }
-  /* Chrome and controls are not text: nothing to select or call out. */
-  .no-select {
+  /* Sticky headers pin below the status bar in the store WebView. */
+  .sticky-safe {
+    top: env(safe-area-inset-top, 0px);
+  }
+  /* Store app only: chrome and controls are not text, so nothing to select or call out. */
+  html.native-app .no-select {
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;

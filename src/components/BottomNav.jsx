@@ -1,5 +1,7 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { Store, LayoutGrid, Heart } from "lucide-react";
+import { selectTab, tabTarget, trackLocation, useTabs } from "@/lib/tabStacks";
 
 const items = [
   { to: "/", label: "Directory", icon: Store, exact: true },
@@ -12,11 +14,20 @@ const items = [
 const floatingPadding = "max(10px, calc(env(safe-area-inset-bottom, 0px) - 8px))";
 
 export default function BottomNav({ native = false }) {
+  const router = useRouter();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const { active } = useTabs();
 
-  // Re-selecting the tab you are already on returns to its root.
-  const onTabClick = (to) => {
-    if (pathname === to) window.scrollTo({ top: 0, behavior: "smooth" });
+  // Store app only: remember where each tab was left.
+  useEffect(() => {
+    if (native) trackLocation(pathname);
+  }, [native, pathname]);
+
+  const openTab = (tab) => {
+    const target = tabTarget(tab);
+    selectTab(tab);
+    if (target === pathname) window.scrollTo({ top: 0, behavior: "smooth" });
+    else router.navigate({ href: target });
   };
 
   if (native) {
@@ -24,19 +35,22 @@ export default function BottomNav({ native = false }) {
     return (
       <nav className="no-select safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-card/95 text-muted-foreground backdrop-blur-xl">
         <div className="grid grid-cols-3">
-          {items.map(({ to, label, icon: Icon, exact }) => (
-            <Link
-              key={to}
-              to={to}
-              activeOptions={{ exact }}
-              onClick={() => onTabClick(to)}
-              className="flex min-h-[48px] flex-col items-center justify-center gap-1 text-[12px] font-medium tracking-wide"
-              activeProps={{ className: "text-primary" }}
-            >
-              <Icon className="h-[22px] w-[22px]" strokeWidth={1.8} />
-              {label}
-            </Link>
-          ))}
+          {items.map(({ to, label, icon: Icon }) => {
+            const current = active === to;
+            return (
+              <button
+                key={to}
+                onClick={() => openTab(to)}
+                aria-current={current ? "page" : undefined}
+                className={`flex min-h-[48px] flex-col items-center justify-center gap-1 text-[14px] font-medium tracking-wide ${
+                  current ? "text-primary" : ""
+                }`}
+              >
+                <Icon className="h-[22px] w-[22px]" strokeWidth={1.8} />
+                {label}
+              </button>
+            );
+          })}
         </div>
       </nav>
     );
@@ -52,8 +66,10 @@ export default function BottomNav({ native = false }) {
           key={to}
           to={to}
           activeOptions={{ exact }}
-          onClick={() => onTabClick(to)}
-          className="flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-[16px] text-[12px] font-medium tracking-wide text-muted-foreground transition-colors"
+          onClick={() => {
+            if (pathname === to) window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-[16px] text-[14px] font-medium tracking-wide text-muted-foreground transition-colors"
           activeProps={{ className: "bg-primary text-primary-foreground" }}
         >
           <Icon className="h-[18px] w-[18px]" strokeWidth={1.9} />

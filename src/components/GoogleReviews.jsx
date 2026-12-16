@@ -25,7 +25,7 @@ export default function GoogleReviews({ business }) {
   return (
     <section className="mt-7">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-[12px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+        <h2 className="text-[13px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
           Google reviews
         </h2>
         {href ? (
@@ -33,7 +33,7 @@ export default function GoogleReviews({ business }) {
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="no-select flex items-center gap-1 text-[12px] text-primary"
+            className="no-select flex items-center gap-1 text-[13px] text-primary"
           >
             See on Google <ExternalLink className="h-3 w-3" />
           </a>
@@ -46,7 +46,7 @@ export default function GoogleReviews({ business }) {
         </span>
         <div>
           <StarRow value={business.google_rating} />
-          <p className="mt-1 text-[12px] text-muted-foreground">
+          <p className="mt-1 text-[13px] text-muted-foreground">
             {count} {count === 1 ? "Google review" : "Google reviews"}
           </p>
         </div>
@@ -57,22 +57,22 @@ export default function GoogleReviews({ business }) {
           {reviews.map((review, index) => (
             <article key={index} className="rounded-2xl border border-border/70 bg-card p-3.5">
               <div className="flex items-center justify-between gap-2">
-                <p className="truncate text-[13px] font-medium text-foreground">
+                <p className="truncate text-[14px] font-medium text-foreground">
                   {review.author || "Google review"}
                 </p>
                 <StarRow value={review.rating || 0} />
               </div>
-              <p className="mt-1.5 whitespace-pre-line text-[13px] leading-relaxed text-foreground/80">
+              <p className="mt-1.5 whitespace-pre-line text-[14px] leading-relaxed text-foreground/80">
                 {review.text}
               </p>
               {review.reply ? (
-                <p className="mt-2 rounded-xl bg-muted/60 p-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+                <p className="mt-2 rounded-xl bg-muted/60 p-2.5 text-[13px] leading-relaxed text-muted-foreground">
                   <span className="font-medium text-foreground/80">Reply from the owner: </span>
                   {review.reply}
                 </p>
               ) : null}
               {review.when ? (
-                <p className="mt-1.5 text-[11.5px] text-muted-foreground">{review.when}</p>
+                <p className="mt-1.5 text-[13px] text-muted-foreground">{review.when}</p>
               ) : null}
             </article>
           ))}

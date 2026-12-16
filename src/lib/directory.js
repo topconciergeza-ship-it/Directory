@@ -18,6 +18,15 @@ export function mapsUrl(business) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
+// Opens Google's own review form for the business when we know its place id,
+// otherwise a Google Maps search for it.
+export function googleReviewUrl(business) {
+  if (business.google_place_id) {
+    return `https://search.google.com/local/writereview?placeid=${business.google_place_id}`;
+  }
+  return mapsUrl(business);
+}
+
 export function initials(name) {
   return name
     .replace(/[^A-Za-z\s]/g, "")

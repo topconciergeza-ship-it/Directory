@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Phone, Mail, Globe, MapPin, Star, Heart } from "lucide-react";
 import { useSaved } from "@/hooks/useSaved";
 import { businessesQuery } from "@/lib/businessesQuery";
-import { telHref, mapsUrl } from "@/lib/directory";
+import { telHref, mapsUrl, googleReviewUrl } from "@/lib/directory";
 import Thumb from "@/components/Thumb";
 import ShareButton from "@/components/ShareButton";
 import GoogleReviews from "@/components/GoogleReviews";
@@ -128,6 +128,15 @@ function ListingPage() {
             </a>
           ))}
         </div>
+
+        <a
+          href={googleReviewUrl(business)}
+          target="_blank"
+          rel="noreferrer"
+          className="no-select mt-2.5 flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-border bg-card px-3 py-3 text-[13px] font-medium text-foreground transition active:scale-[0.98]"
+        >
+          <Star className="h-4 w-4 fill-amber-500 text-amber-500" /> Rate on Google
+        </a>
 
         {business.phoneAlt ? (
           <a

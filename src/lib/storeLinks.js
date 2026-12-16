@@ -1,6 +1,6 @@
 // Store listings for the native app. The Android package name below must match
 // the one used when the Google Play build is made; Play locks it forever.
-const PACKAGE_NAME = "com.topconcierge.directory";
+const PACKAGE_NAME = "com.base6b20fee98ee32ebc07b1011e.app";
 const IOS_APP_URL = "";
 const APP_NAME = "Top Concierge";
 

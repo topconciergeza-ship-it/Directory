@@ -33,7 +33,7 @@ export default function GoogleReviews({ business }) {
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="no-select flex items-center gap-1 text-[13px] text-primary"
+            className="no-select flex items-center gap-1 text-[14px] text-primary"
           >
             See on Google <ExternalLink className="h-3 w-3" />
           </a>
@@ -66,7 +66,7 @@ export default function GoogleReviews({ business }) {
                 {review.text}
               </p>
               {review.reply ? (
-                <p className="mt-2 rounded-xl bg-muted/60 p-2.5 text-[13px] leading-relaxed text-muted-foreground">
+                <p className="mt-2 rounded-xl bg-muted/60 p-2.5 text-[14px] leading-relaxed text-muted-foreground">
                   <span className="font-medium text-foreground/80">Reply from the owner: </span>
                   {review.reply}
                 </p>

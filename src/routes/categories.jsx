@@ -41,7 +41,7 @@ function CategoriesPage() {
             >
               <p className="text-[14px] font-medium leading-snug text-foreground">{c.name}</p>
               <div className="mt-4 flex items-center justify-between">
-                <span className="text-[13px] text-muted-foreground">
+                <span className="text-[14px] text-muted-foreground">
                   {c.count} {c.count === 1 ? "business" : "businesses"}
                 </span>
                 <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60" />

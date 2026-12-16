@@ -117,7 +117,7 @@ function HomePage() {
                 <h2 className="text-[13px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                   Browse by category
                 </h2>
-                <Link to="/categories" className="flex items-center gap-1 text-[13px] text-primary">
+                <Link to="/categories" className="flex items-center gap-1 text-[14px] text-primary">
                   All {categories.length} <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
@@ -164,8 +164,8 @@ function HomePage() {
                       aria-pressed={sort === option.id}
                       className={
                         sort === option.id
-                          ? "flex min-h-[44px] items-center rounded-full bg-primary px-3 text-[13px] text-primary-foreground"
-                          : "flex min-h-[44px] items-center rounded-full px-3 text-[13px] text-muted-foreground"
+                          ? "flex min-h-[44px] items-center rounded-full bg-primary px-3 text-[14px] text-primary-foreground"
+                          : "flex min-h-[44px] items-center rounded-full px-3 text-[14px] text-muted-foreground"
                       }
                     >
                       {option.label}
@@ -191,7 +191,7 @@ function HomePage() {
           >
             <div>
               <p className="text-[14px] font-medium text-foreground">Own a local business?</p>
-              <p className="mt-0.5 text-[13px] leading-relaxed text-muted-foreground">
+              <p className="mt-0.5 text-[14px] leading-relaxed text-muted-foreground">
                 Get it listed in the Durbanville directory.
               </p>
             </div>

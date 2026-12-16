@@ -92,7 +92,7 @@ function ListingPage() {
           {business.name}
         </h1>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-muted-foreground">
           {business.area ? (
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3 w-3" /> {business.area}

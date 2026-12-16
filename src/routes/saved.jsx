@@ -37,7 +37,7 @@ function SavedPage() {
             <div className="rounded-2xl border border-dashed border-border px-5 py-10 text-center">
               <Heart className="mx-auto h-6 w-6 text-muted-foreground/60" />
               <p className="mt-3 text-sm text-foreground">Nothing saved yet</p>
-              <p className="mx-auto mt-1 max-w-[240px] text-[13px] leading-relaxed text-muted-foreground">
+              <p className="mx-auto mt-1 max-w-[240px] text-[14px] leading-relaxed text-muted-foreground">
                 Tap the heart on a business to keep it here for quick access.
               </p>
               <Link

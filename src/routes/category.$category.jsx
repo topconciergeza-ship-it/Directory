@@ -38,7 +38,7 @@ function CategoryPage() {
       <header className="px-5 pt-8">
         <button
           onClick={goBack}
-          className="no-select -ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 text-[13px] text-muted-foreground"
+          className="no-select -ml-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 text-[14px] text-muted-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Categories
         </button>

@@ -33,6 +33,15 @@ function AccountPage() {
         </div>
       </div>
 
+      {user?.role === "admin" ? (
+        <Link
+          to="/insights"
+          className="no-select mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-border bg-card text-[14px] font-medium text-foreground transition active:scale-[0.99]"
+        >
+          <TrendingUp className="h-4 w-4" /> Listing insights
+        </Link>
+      ) : null}
+
       <button
         onClick={() => logout()}
         className="no-select mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-border bg-card text-[14px] font-medium text-foreground transition active:scale-[0.99]"

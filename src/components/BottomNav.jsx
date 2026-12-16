@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { Store, LayoutGrid, Heart } from "lucide-react";
+import { Store, LayoutGrid, Heart, User } from "lucide-react";
 import { selectTab, tabTarget, trackLocation, useTabs } from "@/lib/tabStacks";
 
 const items = [
   { to: "/", label: "Directory", icon: Store, exact: true },
   { to: "/categories", label: "Categories", icon: LayoutGrid, exact: false },
   { to: "/saved", label: "Saved", icon: Heart, exact: false },
+  { to: "/account", label: "Account", icon: User, exact: false },
 ];
 
 // The floating bar floats exactly 8px above the bottom edge; any safe-area inset
@@ -34,7 +35,7 @@ export default function BottomNav({ native = false }) {
     // Store app: edge-to-edge system-style tab bar.
     return (
       <nav className="no-select safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-card/95 text-muted-foreground backdrop-blur-xl">
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-4">
           {items.map(({ to, label, icon: Icon }) => {
             const current = active === to;
             return (
@@ -59,7 +60,7 @@ export default function BottomNav({ native = false }) {
   return (
     <nav
       style={{ paddingBottom: floatingPadding }}
-      className="no-select fixed inset-x-0 bottom-2 z-40 mx-3 grid grid-cols-3 gap-1 rounded-[22px] border border-border/80 bg-card/90 px-1.5 pt-1.5 shadow-[0_10px_40px_rgba(40,30,20,0.14)] backdrop-blur-xl"
+      className="no-select fixed inset-x-0 bottom-2 z-40 mx-3 grid grid-cols-4 gap-1 rounded-[22px] border border-border/80 bg-card/90 px-1.5 pt-1.5 shadow-[0_10px_40px_rgba(40,30,20,0.14)] backdrop-blur-xl"
     >
       {items.map(({ to, label, icon: Icon, exact }) => (
         <Link

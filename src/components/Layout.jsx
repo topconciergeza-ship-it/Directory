@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import BottomNav from "@/components/BottomNav";
 import PageTransition from "@/components/PageTransition";
 import { isNativeApp } from "@/lib/nativeApp";
@@ -7,7 +8,11 @@ import { isNativeApp } from "@/lib/nativeApp";
 const NATIVE_BAR = "calc(48px + env(safe-area-inset-bottom, 0px) + 8px)";
 const FLOATING_BAR = "calc(58px + max(10px, calc(env(safe-area-inset-bottom, 0px) - 8px)))";
 
+// Auth pages are full-screen: no tab bar and no space reserved for one.
+const AUTH_PATHS = ["/login", "/register", "/forgot-password", "/reset-password", "/mfa"];
+
 export default function Layout({ children }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   // Resolved after mount so the server and the first client render agree.
   const [native, setNative] = useState(false);
   useEffect(() => {
@@ -16,6 +21,10 @@ export default function Layout({ children }) {
     // Store-app-only behaviour (overscroll lock, unselectable chrome) hangs off this class.
     document.documentElement.classList.toggle("native-app", isNative);
   }, []);
+
+  if (AUTH_PATHS.includes(pathname)) {
+    return <div className="min-h-screen bg-background">{children}</div>;
+  }
 
   return (
     <div className="min-h-screen bg-background">

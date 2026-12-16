@@ -5,6 +5,13 @@ let launchedNative = false;
 
 if (typeof window !== "undefined") {
   launchedNative = /[?&]base44_native=1/.test(window.location.search);
+  // A hard navigation (a login round-trip, for one) drops the launch param, so remember it.
+  try {
+    if (launchedNative) window.sessionStorage.setItem("base44_native", "1");
+    else launchedNative = window.sessionStorage.getItem("base44_native") === "1";
+  } catch {
+    // Storage blocked: the launch URL stays the only signal.
+  }
 }
 
 export function isNativeApp() {

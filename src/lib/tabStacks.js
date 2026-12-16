@@ -2,11 +2,11 @@ import { useSyncExternalStore } from "react";
 
 // Store app only: one navigation stack per bottom tab. Each tab remembers the
 // last screen it was left on, so switching tabs restores it instead of resetting.
-export const TAB_ROOTS = ["/", "/categories", "/saved"];
+export const TAB_ROOTS = ["/", "/categories", "/saved", "/account"];
 
 let state = {
   active: "/",
-  stacks: { "/": "/", "/categories": "/categories", "/saved": "/saved" },
+  stacks: { "/": "/", "/categories": "/categories", "/saved": "/saved", "/account": "/account" },
 };
 
 const listeners = new Set();

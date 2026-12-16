@@ -152,7 +152,7 @@ function HomePage() {
             ) : null}
 
             <section className="mt-8 px-5">
-              <div className="mb-3 flex items-baseline justify-between">
+              <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-[13px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
                   All businesses
                 </h2>

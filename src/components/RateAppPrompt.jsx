@@ -46,7 +46,7 @@ export default function RateAppPrompt() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[14px] font-medium text-foreground">Enjoying Top Concierge?</p>
-          <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+          <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">
             A quick rating helps other locals find businesses they can trust.
           </p>
         </div>

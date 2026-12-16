@@ -71,7 +71,7 @@ function ListingPage() {
         </button>
         <div className="absolute right-4 top-5 flex items-center gap-2">
           {business.featured ? (
-            <span className="rounded-full bg-background/90 px-2.5 py-1 text-[12px] font-semibold uppercase tracking-[0.12em] backdrop-blur">
+            <span className="rounded-full bg-background/90 px-2.5 py-1 text-[13px] font-semibold uppercase tracking-[0.12em] backdrop-blur">
               Featured
             </span>
           ) : null}

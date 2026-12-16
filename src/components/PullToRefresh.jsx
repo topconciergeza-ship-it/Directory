@@ -54,7 +54,7 @@ export default function PullToRefresh({ children }) {
         className="pointer-events-none fixed inset-x-0 top-0 z-30 flex justify-center pt-3"
         style={{ opacity: pull > 0 ? Math.min(pull / THRESHOLD, 1) : 0 }}
       >
-        <span className="no-select inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[12px] text-muted-foreground shadow-sm">
+        <span className="no-select inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[13px] text-muted-foreground shadow-sm">
           <Loader2 className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
           {refreshing ? "Refreshing" : pull >= THRESHOLD ? "Release to refresh" : "Pull to refresh"}
         </span>

@@ -41,14 +41,14 @@ function InsightsPage() {
     );
   }
 
-  const noActivity = data?.propertyFound && data.viewed.length === 0 && data.clicked.length === 0;
+  const noActivity = data && data.viewed.length === 0 && data.clicked.length === 0;
 
   return (
     <div className="px-5 pb-10 pt-8">
       <p className="text-[13px] font-medium uppercase tracking-[0.2em] text-muted-foreground">Insights</p>
       <h1 className="mt-4 font-display text-[30px] leading-[1.05] tracking-tight text-foreground">Listing performance</h1>
       <p className="mt-2 text-[14px] leading-[1.6] text-muted-foreground">
-        Views and contact taps for every listing, read from Google Analytics.
+        Views and contact taps for every listing, counted in the app as visitors browse.
       </p>
 
       <div className="mt-5 flex gap-2">
@@ -67,21 +67,15 @@ function InsightsPage() {
         ))}
       </div>
 
-      {isLoading ? <p className="mt-8 text-[14px] text-muted-foreground">Reading your analytics…</p> : null}
+      {isLoading ? <p className="mt-8 text-[14px] text-muted-foreground">Counting the last {days} days…</p> : null}
 
       {isError ? (
         <p className="mt-6 rounded-2xl border border-border/70 bg-card p-4 text-[14px] text-muted-foreground">
-          Could not read Google Analytics right now. Check the connection and try again.
+          Could not load the report right now. Try again in a moment.
         </p>
       ) : null}
 
-      {data && !data.propertyFound ? (
-        <p className="mt-6 rounded-2xl border border-border/70 bg-card p-4 text-[14px] text-muted-foreground">
-          No Google Analytics property found for this app's tag yet. Once the tag is collecting data, the report appears here.
-        </p>
-      ) : null}
-
-      {data?.propertyFound ? (
+      {data ? (
         <>
           <div className="mt-5 grid grid-cols-2 gap-2.5">
             <div className="rounded-2xl border border-border/70 bg-card p-4">
@@ -100,7 +94,7 @@ function InsightsPage() {
 
           {noActivity ? (
             <p className="mt-6 rounded-2xl border border-border/70 bg-card p-4 text-[14px] text-muted-foreground">
-              No listing activity in this period yet. Open a few listings in the app and they will appear here.
+              Nothing counted in this period yet. As soon as visitors open listings, the rankings appear here.
             </p>
           ) : (
             <>

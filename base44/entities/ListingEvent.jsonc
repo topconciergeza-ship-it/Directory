@@ -1,0 +1,48 @@
+{
+  "name": "ListingEvent",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "view",
+        "contact"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "description": "What the visitor did with the listing"
+    },
+    "slug": {
+      "type": "string",
+      "description": "Slug of the listing the event happened on"
+    },
+    "method": {
+      "type": "string",
+      "description": "For contact taps: call, email, website or map"
+    }
+  },
+  "required": [
+    "type",
+    "slug"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

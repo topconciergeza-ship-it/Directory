@@ -1,7 +1,7 @@
 // Store listings for the native app. Paste the published URLs here once the app
 // is live on each store; until then the buttons open a store search by name.
 const IOS_APP_URL = "";
-const ANDROID_APP_URL = "";
+const ANDROID_APP_URL = "https://play.google.com/apps/test/com.base6b20fee98ee32ebc07b1011e.app/2";
 const APP_NAME = "Top Concierge";
 
 export function currentPlatform() {

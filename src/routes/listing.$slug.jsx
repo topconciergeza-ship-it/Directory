@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, Phone, Mail, Globe, MapPin, Star, Heart } from "lucide-react";
@@ -7,6 +8,7 @@ import { telHref, mapsUrl, googleReviewUrl } from "@/lib/directory";
 import Thumb from "@/components/Thumb";
 import ShareButton from "@/components/ShareButton";
 import GoogleReviews from "@/components/GoogleReviews";
+import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/listing/$slug")({
   head: ({ params, loaderData }) => {
@@ -30,6 +32,17 @@ function ListingPage() {
   const router = useRouter();
 
   const business = businesses.find((b) => b.slug === slug);
+
+  // Which listings attract the most attention.
+  useEffect(() => {
+    if (!business) return;
+    trackEvent("listing_view", {
+      listing_slug: business.slug,
+      listing_name: business.name,
+      listing_category: business.category,
+      listing_area: business.area || "",
+    });
+  }, [business?.slug]);
 
   // History back, falling back to the directory when there is nothing to pop.
   const goBack = () => {
@@ -118,6 +131,13 @@ function ListingPage() {
               href={href}
               target={href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
+              onClick={() =>
+                trackEvent("listing_contact", {
+                  listing_name: business.name,
+                  listing_category: business.category,
+                  method: label.toLowerCase(),
+                })
+              }
               className={`no-select flex min-h-[44px] items-center justify-center gap-2 rounded-2xl px-3 py-3 text-[14px] font-medium transition active:scale-[0.98] ${
                 primary
                   ? "bg-primary text-primary-foreground"

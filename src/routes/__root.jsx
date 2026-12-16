@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
 import Layout from "@/components/Layout";
 import ThemeColor from "@/components/ThemeColor";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { Base44Scripts } from "base44:document";
 import appCss from "@/index.css?url";
 
@@ -40,6 +41,7 @@ function RootComponent() {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <ThemeColor />
+      <GoogleAnalytics />
       <AuthProvider>
         <Layout>
           <Outlet />

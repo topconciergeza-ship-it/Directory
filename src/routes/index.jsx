@@ -7,6 +7,7 @@ import { businessesQuery } from "@/lib/businessesQuery";
 import FeaturedCard from "@/components/FeaturedCard";
 import ListingRow from "@/components/ListingRow";
 import PullToRefresh from "@/components/PullToRefresh";
+import RateAppPrompt from "@/components/RateAppPrompt";
 
 const SORT_OPTIONS = [
   { id: "asc", label: "A–Z" },
@@ -196,6 +197,7 @@ function HomePage() {
             </div>
             <ArrowRight className="h-4 w-4 shrink-0 text-primary" />
           </a>
+          <RateAppPrompt />
           <p className="mt-6 text-center text-[12px] uppercase tracking-[0.18em] text-muted-foreground/70">
             Curated by Top Concierge
           </p>

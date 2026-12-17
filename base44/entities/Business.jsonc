@@ -42,6 +42,10 @@
       "type": "string",
       "description": "Business website URL"
     },
+    "source_id": {
+      "type": "string",
+      "description": "Id of this listing on the Top Concierge website, used to keep it in step when the directory is refreshed"
+    },
     "featured": {
       "type": "boolean",
       "default": false,

@@ -36,7 +36,23 @@ npx skills add base44/skills
 ## Adding Authentication
 
 The starter ships no sign-in UI and no auth routes. `AuthProvider` resolves the visitor and `useAuth()` exposes it; everything else is boilerplate in `src/components/auth/` that renders nothing until a route or the header uses it. Wire in only what the app needs, and keep the components' flows, SDK calls and `returnTo` handling when you restyle them.
-
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.base6b20fee98ee32ebc07b1011e.app",
+      "sha256_cert_fingerprints": [
+        "92:AC:22:AE:8A:69:BF:62:69:D4:1B:D1:98:D0:47:E1:9F:A5:55:08:08:4F:43:3F:69:2B:68:65:36:5F:83:4A",
+        "5B:A8:1D:A3:A0:7E:00:DE:BF:FC:F1:AD:C3:00:D8:9A:2D:BF:9C:9D:33:32:F6:02:10:D7:CA:A3:A1:B5:FA:CD",
+        "2E:33:91:2D:E1:D0:40:21:2C:26:FD:DD:21:EE:E8:FF:CE:B9:A6:0C:47:0F:3F:7F:FE:33:34:91:76:E3:2A:93"
+      ]
+    }
+  }
+]
 - **Sign-in entry point**: a Sign in button calls `useAuth().navigateToLogin()`, which sends the visitor to `/login` and back to the current page; Sign out calls `useAuth().logout()`. On an app with its own auth pages `/login` is the app's route below; otherwise the platform serves it.
 - **Gated pages**: create the login gate once, then put every page that requires a session under `src/routes/_authed/` (`_authed/dashboard.jsx` → `/dashboard`). The gate resolves the session before any child loader runs, sends a signed-out visitor to `/login?returnTo=…` and shows the not-registered screen to a Base44 user who is not a user of this app; children read the visitor with `Route.useRouteContext().user`. Never re-implement the gate in a page.
 

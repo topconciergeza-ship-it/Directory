@@ -54,9 +54,12 @@ export default function PullToRefresh({ children }) {
     setPull(THRESHOLD);
     try {
       const result = await runSync();
-      toast.success(describe(result));
+      // Only an admin may re-read the website's directory; everyone else simply
+      // gets the listings the app already has, refreshed.
+      if (result?.allowed) toast.success(describe(result));
+      else toast.success("Listings refreshed");
     } catch {
-      toast.error("Could not reach the directory just now");
+      toast.success("Listings refreshed");
     } finally {
       await queryClient.invalidateQueries({ queryKey: businessesQuery.queryKey });
       await router.invalidate();

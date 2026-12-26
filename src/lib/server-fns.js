@@ -72,10 +72,16 @@ export const getListingInsights = createServerFn({ method: "GET" })
 
 // Pull to refresh: re-read the website's directory and bring the app in step.
 // New listings are added and changed details updated; nothing is deleted.
-export const syncDirectory = createServerFn({ method: "POST" }).handler(async ({ context }) => {
+// Admin-only: it writes the catalogue with the service role, so a signed-in
+// admin must ask for it. Everyone else only gets their cached listings refreshed.
+export const syncDirectory = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .handler(async ({ context }) => {
+  if (context.user?.role !== "admin") return { allowed: false };
+
   const listings = await fetchDirectoryListings();
-  // Writes go through the service role: the visitor pulling to refresh is not an
-  // admin, and every value written comes from the directory itself.
+  // Writes go through the service role: the admin pulling to refresh may hold a
+  // narrower role on the records, and every value written comes from the directory.
   const client = context.getBase44().asServiceRole;
   const page = await client.entities.Business.list({ limit: 500 });
   const existing = page.items || [];
@@ -122,5 +128,5 @@ export const syncDirectory = createServerFn({ method: "POST" }).handler(async ({
   if (creates.length > 0) await client.entities.Business.bulkCreate(creates);
   if (updates.length > 0) await client.entities.Business.bulkUpdate(updates);
 
-  return { added: creates.length, updated: updates.length, listed: listings.length };
+  return { allowed: true, added: creates.length, updated: updates.length, listed: listings.length };
 });
